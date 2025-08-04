@@ -1,0 +1,100 @@
+<!-- templates/forms/event_types/birthday.html -->
+<div class="event-specific-form birthday-form">
+    <div class="form-header">
+        <h3><i class="fas fa-birthday-cake"></i> Birthday Celebration Details</h3>
+        <p>Plan the perfect birthday party</p>
+    </div>
+    
+    <div class="form-grid">
+        <div class="form-group">
+            <label for="celebrant_name">Celebrant's Name *</label>
+            <input type="text" id="celebrant_name" name="celebrant_name" required placeholder="Birthday person's name">
+        </div>
+        
+        <div class="form-group">
+            <label for="birth_date">Date of Birth *</label>
+            <input type="date" id="birth_date" name="birth_date" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="age_turning">Turning Age *</label>
+            <input type="number" id="age_turning" name="age_turning" required placeholder="Age" min="1" max="150">
+        </div>
+        
+        <div class="form-group">
+            <label for="party_date">Party Date & Time *</label>
+            <input type="datetime-local" id="party_date" name="party_date" required>
+        </div>
+        
+        <div class="form-group full-width">
+            <label for="venue">Party Venue *</label>
+            <input type="text" id="venue" name="venue" required placeholder="Where the party will be held">
+        </div>
+        
+        <div class="form-group">
+            <label for="party_theme">Party Theme</label>
+            <select id="party_theme" name="party_theme">
+                <option value="">Select a theme</option>
+                <option value="princess">Princess</option>
+                <option value="superhero">Superhero</option>
+                <option value="sports">Sports</option>
+                <option value="movies">Movies</option>
+                <option value="animals">Animals</option>
+                <option value="vintage">Vintage</option>
+                <option value="tropical">Tropical</option>
+                <option value="elegant">Elegant</option>
+                <option value="custom">Custom Theme</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="custom_theme">Custom Theme Name</label>
+            <input type="text" id="custom_theme" name="custom_theme" placeholder="Specify custom theme">
+        </div>
+        
+        <div class="form-group">
+            <label for="dress_code">Dress Code</label>
+            <input type="text" id="dress_code" name="dress_code" placeholder="e.g., Casual, Costume, Formal">
+        </div>
+        
+        <div class="form-group">
+            <label for="rsvp_date">RSVP By</label>
+            <input type="date" id="rsvp_date" name="rsvp_date">
+        </div>
+        
+        <div class="form-group">
+            <label for="contact_number">Contact Number</label>
+            <input type="tel" id="contact_number" name="contact_number" placeholder="Contact for RSVP">
+        </div>
+        
+        <div class="form-group">
+            <label for="gift_preference">Gift Preference</label>
+            <select id="gift_preference" name="gift_preference">
+                <option value="">Select preference</option>
+                <option value="toys">Toys & Games</option>
+                <option value="books">Books</option>
+                <option value="clothes">Clothes</option>
+                <option value="gift_cards">Gift Cards</option>
+                <option value="donations">Donations to Charity</option>
+                <option value="no_gifts">No Gifts Please</option>
+                <option value="surprise">Surprise Me!</option>
+            </select>
+        </div>
+        
+        <div class="form-group full-width">
+            <label for="special_instructions">Special Instructions</label>
+            <textarea id="special_instructions" name="special_instructions" rows="3" placeholder="Any special instructions for guests (parking, what to bring, etc.)"></textarea>
+        </div>
+        
+        <div class="form-group full-width">
+            <label for="birthday_message">Birthday Message</label>
+            <textarea id="birthday_message" name="birthday_message" rows="3" placeholder="Add a special birthday message"></textarea>
+        </div>
+        
+        <div class="form-group full-width">
+            <label for="event_photo">Birthday Photo</label>
+            <input type="file" id="event_photo" name="event_photo" accept="image/*">
+            <small>Upload a photo of the birthday person</small>
+        </div>
+    </div>
+</div>

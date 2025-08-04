@@ -1,0 +1,115 @@
+<!-- templates/forms/event_types/babyshower.html -->
+<div class="event-specific-form babyshower-form">
+    <div class="form-header">
+        <h3><i class="fas fa-baby"></i> Baby Shower Details</h3>
+        <p>Celebrate the upcoming arrival</p>
+    </div>
+    
+    <div class="form-grid">
+        <div class="form-group">
+            <label for="mom_name">Mom-to-be's Name *</label>
+            <input type="text" id="mom_name" name="mom_name" required placeholder="Expectant mother's name">
+        </div>
+        
+        <div class="form-group">
+            <label for="dad_name">Dad-to-be's Name</label>
+            <input type="text" id="dad_name" name="dad_name" placeholder="Expectant father's name">
+        </div>
+        
+        <div class="form-group">
+            <label for="baby_gender">Baby's Gender</label>
+            <select id="baby_gender" name="baby_gender">
+                <option value="">Select gender</option>
+                <option value="boy">It's a Boy!</option>
+                <option value="girl">It's a Girl!</option>
+                <option value="surprise">Gender Surprise</option>
+                <option value="twins_boy">Twin Boys</option>
+                <option value="twins_girl">Twin Girls</option>
+                <option value="twins_mixed">Boy & Girl Twins</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="due_date">Due Date</label>
+            <input type="date" id="due_date" name="due_date">
+        </div>
+        
+        <div class="form-group">
+            <label for="shower_date">Baby Shower Date & Time *</label>
+            <input type="datetime-local" id="shower_date" name="shower_date" required>
+        </div>
+        
+        <div class="form-group full-width">
+            <label for="venue">Shower Venue *</label>
+            <input type="text" id="venue" name="venue" required placeholder="Where the baby shower will be held">
+        </div>
+        
+        <div class="form-group">
+            <label for="shower_theme">Baby Shower Theme</label>
+            <select id="shower_theme" name="shower_theme">
+                <option value="">Select a theme</option>
+                <option value="teddy_bear">Teddy Bear</option>
+                <option value="jungle">Jungle Safari</option>
+                <option value="nautical">Nautical/Anchor</option>
+                <option value="floral">Floral Garden</option>
+                <option value="storybook">Storybook/Fairytale</option>
+                <option value="rainbow">Rainbow</option>
+                <option value="star_moon">Twinkle Star & Moon</option>
+                <option value="vintage">Vintage Baby</option>
+                <option value="elephant">Little Elephant</option>
+                <option value="custom">Custom Theme</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="custom_theme">Custom Theme Name</label>
+            <input type="text" id="custom_theme" name="custom_theme" placeholder="Specify custom theme">
+        </div>
+        
+        <div class="form-group">
+            <label for="baby_name">Baby's Name</label>
+            <input type="text" id="baby_name" name="baby_name" placeholder="If name is chosen">
+        </div>
+        
+        <div class="form-group">
+            <label for="registry_store">Baby Registry</label>
+            <input type="text" id="registry_store" name="registry_store" placeholder="e.g., Target, Amazon, Buy Buy Baby">
+        </div>
+        
+        <div class="form-group">
+            <label for="registry_link">Registry Link</label>
+            <input type="url" id="registry_link" name="registry_link" placeholder="Direct link to registry">
+        </div>
+        
+        <div class="form-group">
+            <label for="rsvp_date">RSVP By</label>
+            <input type="date" id="rsvp_date" name="rsvp_date">
+        </div>
+        
+        <div class="form-group">
+            <label for="contact_number">Contact Number</label>
+            <input type="tel" id="contact_number" name="contact_number" placeholder="Contact for RSVP">
+        </div>
+        
+        <div class="form-group">
+            <label for="hosted_by">Hosted By</label>
+            <input type="text" id="hosted_by" name="hosted_by" placeholder="Host names">
+        </div>
+        
+        <div class="form-group full-width">
+            <label for="activities">Planned Activities</label>
+            <textarea id="activities" name="activities" rows="2" placeholder="Games, activities planned for the shower"></textarea>
+        </div>
+        
+        <div class="form-group full-width">
+            <label for="special_message">Special Message</label>
+            <textarea id="special_message" name="special_message" rows="3" placeholder="Add a heartfelt message for your guests"></textarea>
+        </div>
+        
+        <div class="form-group full-width">
+            <label for="event_photo">Baby Photo/Ultrasound</label>
+            <input type="file" id="event_photo" name="event_photo" accept="image/*">
+            <small>Upload an ultrasound image or maternity photo</small>
+        </div>
+    </div>
+</div>

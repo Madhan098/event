@@ -1,0 +1,669 @@
+<!-- templates/templates/preview.html -->
+{% extends "base.html" %}
+
+{% block title %}Preview Your Invitation - EventCraftPro{% endblock %}
+
+{% block content %}
+<div class="preview-container">
+    <div class="preview-header">
+        <h1><i class="fas fa-eye"></i> Preview Your Invitation</h1>
+        <p>See how your <span class="event-type">{{ event_data.event_type }}</span> invitation will look</p>
+    </div>
+
+    <div class="preview-actions-top">
+        <button type="button" class="btn-secondary" onclick="goBackToTemplates()">
+            <i class="fas fa-arrow-left"></i> Change Template
+        </button>
+        <div class="preview-controls">
+            <button type="button" class="control-btn" onclick="zoomOut()">
+                <i class="fas fa-search-minus"></i>
+            </button>
+            <span class="zoom-level">100%</span>
+            <button type="button" class="control-btn" onclick="zoomIn()">
+                <i class="fas fa-search-plus"></i>
+            </button>
+        </div>
+        <button type="button" class="btn-primary" onclick="finalizeInvitation()">
+            <i class="fas fa-check"></i> Looks Perfect!
+        </button>
+    </div>
+
+    <div class="preview-wrapper">
+        <div class="invitation-preview" id="invitationPreview">
+            <!-- Template Preview Content -->
+            {% if template_id == 'wedding_1' %}
+                <div class="wedding-template-1" style="background: linear-gradient(135deg, #FFD700, #FFA500); padding: 3rem; text-align: center; color: #2C3E50; font-family: 'Georgia', serif;">
+                    <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+                        <h1 style="font-size: 2.5rem; margin-bottom: 1rem; color: #B8860B;">Royal Wedding</h1>
+                        <div style="font-size: 1.2rem; margin-bottom: 2rem; color: #696969;">
+                            <p>{{ event_data.get('coupleName', 'Bride & Groom Names') }}</p>
+                        </div>
+                        <div style="font-size: 1.1rem; margin-bottom: 2rem;">
+                            <p><strong>Date:</strong> {{ event_data.get('eventDate', 'Event Date') }}</p>
+                            <p><strong>Time:</strong> {{ event_data.get('eventTime', 'Event Time') }}</p>
+                            <p><strong>Venue:</strong> {{ event_data.get('venue', 'Venue Location') }}</p>
+                        </div>
+                        <p style="font-style: italic; color: #B8860B;">{{ event_data.get('specialMessage', 'We request your presence on our special day') }}</p>
+                    </div>
+                </div>
+            {% elif template_id == 'wedding_2' %}
+                <div class="wedding-template-2" style="background: linear-gradient(135deg, #FFB6C1, #FFC0CB); padding: 3rem; text-align: center; color: #2C3E50;">
+                    <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+                        <h1 style="font-size: 2.5rem; margin-bottom: 1rem; color: #DB7093;">Floral Wedding</h1>
+                        <div style="font-size: 1.2rem; margin-bottom: 2rem; color: #696969;">
+                            <p>{{ event_data.get('coupleName', 'Bride & Groom Names') }}</p>
+                        </div>
+                        <div style="font-size: 1.1rem; margin-bottom: 2rem;">
+                            <p><strong>Date:</strong> {{ event_data.get('eventDate', 'Event Date') }}</p>
+                            <p><strong>Time:</strong> {{ event_data.get('eventTime', 'Event Time') }}</p>
+                            <p><strong>Venue:</strong> {{ event_data.get('venue', 'Venue Location') }}</p>
+                        </div>
+                        <p style="font-style: italic; color: #DB7093;">{{ event_data.get('specialMessage', 'Join us as we bloom together') }}</p>
+                    </div>
+                </div>
+            {% elif template_id == 'birthday_1' %}
+                <div class="birthday-template-1" style="background: linear-gradient(135deg, #FF69B4, #FFB6C1); padding: 3rem; text-align: center; color: white;">
+                    <div style="background: rgba(255,255,255,0.9); padding: 2rem; border-radius: 15px; color: #2C3E50;">
+                        <h1 style="font-size: 2.5rem; margin-bottom: 1rem; color: #FF1493;">🎉 Birthday Celebration 🎉</h1>
+                        <div style="font-size: 1.2rem; margin-bottom: 2rem;">
+                            <p>{{ event_data.get('celebrantName', 'Birthday Person') }}</p>
+                        </div>
+                        <div style="font-size: 1.1rem; margin-bottom: 2rem;">
+                            <p><strong>Date:</strong> {{ event_data.get('celebrationDate', 'Party Date') }}</p>
+                            <p><strong>Time:</strong> {{ event_data.get('partyTime', 'Party Time') }}</p>
+                            <p><strong>Venue:</strong> {{ event_data.get('venue', 'Party Venue') }}</p>
+                        </div>
+                        <p style="font-style: italic; color: #FF1493;">{{ event_data.get('specialMessage', 'Come celebrate with us!') }}</p>
+                    </div>
+                </div>
+            {% else %}
+                <!-- Default template preview -->
+                <div class="default-template" style="background: linear-gradient(135deg, #667eea, #764ba2); padding: 3rem; text-align: center; color: white;">
+                    <div style="background: white; padding: 2rem; border-radius: 15px; color: #2C3E50;">
+                        <h1 style="font-size: 2.5rem; margin-bottom: 1rem; color: #667eea;">{{ event_data.get('eventType', 'Event').title() }} Invitation</h1>
+                        <div style="font-size: 1.2rem; margin-bottom: 2rem;">
+                            <p>{{ event_data.get('coupleName') or event_data.get('celebrantName') or event_data.get('graduateName') or 'Event Host' }}</p>
+                        </div>
+                        <div style="font-size: 1.1rem; margin-bottom: 2rem;">
+                            <p><strong>Date:</strong> {{ event_data.get('eventDate') or event_data.get('celebrationDate') or event_data.get('partyDate') or 'Event Date' }}</p>
+                            <p><strong>Time:</strong> {{ event_data.get('eventTime') or event_data.get('partyTime') or 'Event Time' }}</p>
+                            <p><strong>Venue:</strong> {{ event_data.get('venue', 'Event Venue') }}</p>
+                        </div>
+                        <p style="font-style: italic; color: #667eea;">{{ event_data.get('specialMessage', 'We look forward to celebrating with you!') }}</p>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="preview-actions-bottom">
+        <div class="action-group">
+            <button type="button" class="btn-secondary" onclick="editDetails()">
+                <i class="fas fa-edit"></i> Edit Details
+            </button>
+            <button type="button" class="btn-secondary" onclick="downloadPreview()">
+                <i class="fas fa-download"></i> Download
+            </button>
+        </div>
+        <div class="action-group">
+            <button type="button" class="btn-primary" onclick="shareInvitation()">
+                <i class="fas fa-share-alt"></i> Share Invitation
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Share Modal -->
+<div id="shareModal" class="modal">
+    <div class="modal-content share-modal">
+        <div class="modal-header">
+            <h2><i class="fas fa-share-alt"></i> Share Your Invitation</h2>
+            <span class="close" onclick="closeShareModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+            <div class="share-options">
+                <div class="share-method">
+                    <h3><i class="fas fa-link"></i> Share Link</h3>
+                    <p>Copy this link to share your invitation</p>
+                    <div class="link-container">
+                        <input type="text" id="shareLink" readonly value="{{ share_url }}">
+                        <button type="button" class="copy-btn" onclick="copyShareLink()">
+                            <i class="fas fa-copy"></i> Copy
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="share-method">
+                    <h3><i class="fas fa-mobile-alt"></i> Send via</h3>
+                    <div class="share-buttons">
+                        <button type="button" class="share-btn whatsapp" onclick="shareViaWhatsApp()">
+                            <i class="fab fa-whatsapp"></i> WhatsApp
+                        </button>
+                        <button type="button" class="share-btn email" onclick="shareViaEmail()">
+                            <i class="fas fa-envelope"></i> Email
+                        </button>
+                        <button type="button" class="share-btn sms" onclick="shareViaSMS()">
+                            <i class="fas fa-sms"></i> SMS
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="share-method">
+                    <h3><i class="fas fa-qrcode"></i> QR Code</h3>
+                    <p>Let guests scan this QR code to view the invitation</p>
+                    <div class="qr-container">
+                        <div id="qrCode"></div>
+                        <button type="button" class="btn-secondary" onclick="downloadQR()">
+                            <i class="fas fa-download"></i> Download QR
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.preview-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.preview-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.preview-header h1 {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.preview-header p {
+    font-size: 1.2rem;
+    color: var(--text-light);
+}
+
+.event-type {
+    color: var(--primary-color);
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.preview-actions-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.preview-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.control-btn {
+    background: var(--secondary-color);
+    color: white;
+    border: none;
+    padding: 0.5rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.control-btn:hover {
+    background: var(--secondary-dark);
+}
+
+.zoom-level {
+    font-weight: 600;
+    color: var(--text-dark);
+    min-width: 50px;
+    text-align: center;
+}
+
+.preview-wrapper {
+    background: #f8f9fa;
+    padding: 3rem;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 600px;
+    margin-bottom: 2rem;
+    overflow: auto;
+}
+
+.invitation-preview {
+    background: white;
+    box-shadow: 0 10px 50px rgba(0,0,0,0.2);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    max-width: 600px;
+    width: 100%;
+}
+
+.preview-actions-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.action-group {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn-primary, .btn-secondary {
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--text-dark);
+    border: 2px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    background: var(--border-color);
+    transform: translateY(-2px);
+}
+
+/* Share Modal Styles */
+.share-modal {
+    max-width: 600px;
+}
+
+.share-options {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.share-method {
+    padding: 1.5rem;
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    background: #f8f9fa;
+}
+
+.share-method h3 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.share-method p {
+    color: var(--text-light);
+    margin-bottom: 1rem;
+}
+
+.link-container {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.link-container input {
+    flex: 1;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background: white;
+    font-family: monospace;
+}
+
+.copy-btn {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0.75rem 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.copy-btn:hover {
+    background: var(--primary-dark);
+}
+
+.share-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.share-btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: white;
+}
+
+.share-btn.whatsapp {
+    background: #25D366;
+}
+
+.share-btn.whatsapp:hover {
+    background: #1da851;
+}
+
+.share-btn.email {
+    background: #EA4335;
+}
+
+.share-btn.email:hover {
+    background: #d33b2c;
+}
+
+.share-btn.sms {
+    background: #007AFF;
+}
+
+.share-btn.sms:hover {
+    background: #0056cc;
+}
+
+.qr-container {
+    text-align: center;
+}
+
+#qrCode {
+    margin: 1rem 0;
+    display: flex;
+    justify-content: center;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.8);
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background-color: white;
+    margin: 5% auto;
+    padding: 0;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 600px;
+    max-height: 80vh;
+    overflow-y: auto;
+    animation: slideIn 0.3s ease;
+}
+
+.modal-header {
+    padding: 1.5rem 2rem;
+    background: var(--primary-color);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.close {
+    font-size: 2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.close:hover {
+    opacity: 0.7;
+}
+
+.modal-body {
+    padding: 2rem;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideIn {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@media (max-width: 768px) {
+    .preview-container {
+        padding: 1rem;
+    }
+    
+    .preview-header h1 {
+        font-size: 2rem;
+    }
+    
+    .preview-actions-top,
+    .preview-actions-bottom {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .preview-wrapper {
+        padding: 1rem;
+    }
+    
+    .action-group {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .btn-primary,
+    .btn-secondary {
+        justify-content: center;
+    }
+    
+    .share-buttons {
+        flex-direction: column;
+    }
+    
+    .modal-content {
+        width: 95%;
+        margin: 10% auto;
+    }
+}
+</style>
+
+<script>
+let currentZoom = 100;
+
+function zoomIn() {
+    if (currentZoom < 150) {
+        currentZoom += 10;
+        updateZoom();
+    }
+}
+
+function zoomOut() {
+    if (currentZoom > 50) {
+        currentZoom -= 10;
+        updateZoom();
+    }
+}
+
+function updateZoom() {
+    const preview = document.getElementById('invitationPreview');
+    preview.style.transform = `scale(${currentZoom / 100})`;
+    document.querySelector('.zoom-level').textContent = `${currentZoom}%`;
+}
+
+function goBackToTemplates() {
+    window.history.back();
+}
+
+function editDetails() {
+    // Go back to form editing
+    window.location.href = '/form/edit';
+}
+
+function downloadPreview() {
+    // Implement download functionality
+    const preview = document.getElementById('invitationPreview');
+    
+    // Use html2canvas or similar library for better results
+    // For now, we'll simulate the download
+    alert('Download functionality will be implemented with html2canvas library');
+}
+
+function finalizeInvitation() {
+    showShareModal();
+}
+
+function shareInvitation() {
+    showShareModal();
+}
+
+function showShareModal() {
+    // First save the invitation to get share URL
+    fetch('/save-invitation', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            template_id: '{{ template_id }}'
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            document.getElementById('shareModal').style.display = 'block';
+            document.getElementById('shareLink').value = data.share_url;
+            window.currentShareUrl = data.share_url;
+        } else {
+            alert('Failed to save invitation. Please try again.');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('An error occurred while saving the invitation.');
+    });
+}
+
+function closeShareModal() {
+    document.getElementById('shareModal').style.display = 'none';
+}
+
+function copyShareLink() {
+    const shareLink = document.getElementById('shareLink');
+    shareLink.select();
+    shareLink.setSelectionRange(0, 99999);
+    document.execCommand('copy');
+
+    const copyBtn = document.querySelector('.copy-btn');
+    const originalText = copyBtn.textContent;
+    copyBtn.textContent = 'Copied!';
+    copyBtn.style.background = '#48bb78';
+
+    setTimeout(() => {
+        copyBtn.textContent = originalText;
+        copyBtn.style.background = '';
+    }, 2000);
+}
+
+function shareViaWhatsApp() {
+    const shareUrl = window.currentShareUrl || document.getElementById('shareLink').value;
+    const message = `You're invited! Check out this special invitation: ${shareUrl}`;
+    const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank');
+}
+
+function shareViaEmail() {
+    const shareUrl = window.currentShareUrl || document.getElementById('shareLink').value;
+    const subject = `You're Invited - {{ event_data.get('eventType', 'Event') | title }} Invitation`;
+    const body = `You're invited to a special {{ event_data.get('eventType', 'event') }}!\n\nView your invitation here: ${shareUrl}`;
+    const emailUrl = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = emailUrl;
+}
+
+function shareViaSMS() {
+    const shareUrl = document.getElementById('shareLink').value;
+    const message = `You're invited! Check out my {{ event_data.event_type }} invitation: ${shareUrl}`;
+    const smsUrl = `sms:?body=${encodeURIComponent(message)}`;
+    window.location.href = smsUrl;
+}
+
+function generateQRCode() {
+    const shareUrl = document.getElementById('shareLink').value;
+    const qrContainer = document.getElementById('qrCode');
+    
+    // For production, use a QR code library like qrcode.js
+    // For now, we'll use a placeholder
+    qrContainer.innerHTML = `
+        <div style="width: 150px; height: 150px; background: #f0f0f0; border: 2px dashed #ccc; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+            <span style="text-align: center; color: #666;">QR Code<br/>Placeholder</span>
+        </div>
+    `;
+}
+
+function downloadQR() {
+    // Implement QR code download
+    alert('QR code download functionality will be implemented');
+}
+
+// Close modal when clicking outside
+window.onclick = function(event) {
+    const modal = document.getElementById('shareModal');
+    if (event.target === modal) {
+        closeShareModal();
+    }
+}
+
+// Initialize zoom
+updateZoom();
+</script>
+{% endblock %}

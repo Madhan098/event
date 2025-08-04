@@ -1,0 +1,825 @@
+<!-- templates/shared/invitation_view.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ event_data.get('celebrant_name', event_data.get('couple_names', 'Event')) }} - {{ event_data.event_type | title }} Invitation</title>
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="You're Invited to {{ event_data.get('celebrant_name', event_data.get('couple_names', 'Our')) }}'s {{ event_data.event_type | title }}!">
+    <meta property="og:description" content="Join us for a special {{ event_data.event_type }} celebration. Click to view invitation details.">
+    <meta property="og:image" content="{{ event_data.get('event_photo', '/static/images/default-invitation.jpg') }}">
+    <meta property="og:url" content="{{ request.url }}">
+    <meta property="og:type" content="website">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="You're Invited!">
+    <meta name="twitter:description" content="Special {{ event_data.event_type }} invitation">
+    <meta name="twitter:image" content="{{ event_data.get('event_photo', '/static/images/default-invitation.jpg') }}">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/static/images/logo.png">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --primary-dark: #5a6fd8;
+            --secondary-dark: #6a4190;
+            --primary-light: #f0f2ff;
+            --secondary-light: #f5f0ff;
+            --text-dark: #2d3748;
+            --text-light: #718096;
+            --border-color: #e2e8f0;
+            --success-color: #48bb78;
+            --error-color: #f56565;
+            --warning-color: #ed8936;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--secondary-light) 100%);
+            min-height: 100vh;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .invitation-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .invitation-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            overflow: hidden;
+            width: 100%;
+            animation: slideUp 0.8s ease;
+        }
+
+        .invitation-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .invitation-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="hearts" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M10,6 C6,2 2,6 6,10 C2,6 6,2 10,6 Z" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23hearts)"/></svg>') repeat;
+            opacity: 0.1;
+        }
+
+        .event-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .invitation-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .invitation-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .invitation-content {
+            padding: 3rem 2rem;
+        }
+
+        .event-details {
+            display: grid;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .detail-group {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--primary-light);
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .detail-group:hover {
+            transform: translateX(5px);
+        }
+
+        .detail-icon {
+            background: var(--primary-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .detail-info h3 {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .detail-info p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .special-message {
+            background: linear-gradient(135deg, var(--secondary-light), var(--primary-light));
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            margin: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .special-message::before {
+            content: '"';
+            font-size: 8rem;
+            color: var(--primary-color);
+            opacity: 0.1;
+            position: absolute;
+            top: -2rem;
+            left: 2rem;
+            font-family: serif;
+        }
+
+        .special-message h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .special-message p {
+            font-style: italic;
+            color: var(--text-dark);
+            position: relative;
+            z-index: 1;
+            line-height: 1.8;
+        }
+
+        .event-photo {
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .event-photo img {
+            max-width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .invitation-footer {
+            background: #f8f9fa;
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .powered-by {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .powered-by a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            color: var(--primary-color);
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .rsvp-section {
+            background: white;
+            border: 2px solid var(--primary-color);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .rsvp-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .rsvp-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .btn-success {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #38a169;
+        }
+
+        .btn-decline {
+            background: var(--error-color);
+            color: white;
+        }
+
+        .btn-decline:hover {
+            background: #e53e3e;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            33% { transform: translateY(-20px) rotate(120deg); }
+            66% { transform: translateY(10px) rotate(240deg); }
+        }
+
+        @media (max-width: 768px) {
+            .invitation-container {
+                padding: 1rem;
+            }
+            
+            .invitation-header {
+                padding: 2rem 1rem;
+            }
+            
+            .invitation-title {
+                font-size: 2.5rem;
+            }
+            
+            .invitation-content {
+                padding: 2rem 1rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts">
+        <i class="fas fa-heart heart" style="left: 10%; animation-delay: 0s;"></i>
+        <i class="fas fa-heart heart" style="left: 20%; animation-delay: 1s;"></i>
+        <i class="fas fa-heart heart" style="left: 30%; animation-delay: 2s;"></i>
+        <i class="fas fa-heart heart" style="left: 40%; animation-delay: 3s;"></i>
+        <i class="fas fa-heart heart" style="left: 50%; animation-delay: 4s;"></i>
+        <i class="fas fa-heart heart" style="left: 60%; animation-delay: 5s;"></i>
+        <i class="fas fa-heart heart" style="left: 70%; animation-delay: 0.5s;"></i>
+        <i class="fas fa-heart heart" style="left: 80%; animation-delay: 1.5s;"></i>
+        <i class="fas fa-heart heart" style="left: 90%; animation-delay: 2.5s;"></i>
+    </div>
+
+    <div class="invitation-container">
+        <div class="invitation-card">
+            <div class="invitation-header">
+                <div class="event-icon">
+                    {% if event_data.event_type == 'wedding' %}
+                        <i class="fas fa-heart"></i>
+                    {% elif event_data.event_type == 'birthday' %}
+                        <i class="fas fa-birthday-cake"></i>
+                    {% elif event_data.event_type == 'anniversary' %}
+                        <i class="fas fa-heart-circle"></i>
+                    {% elif event_data.event_type == 'babyshower' %}
+                        <i class="fas fa-baby"></i>
+                    {% elif event_data.event_type == 'graduation' %}
+                        <i class="fas fa-graduation-cap"></i>
+                    {% elif event_data.event_type == 'retirement' %}
+                        <i class="fas fa-chair"></i>
+                    {% else %}
+                        <i class="fas fa-star"></i>
+                    {% endif %}
+                </div>
+                <h1 class="invitation-title">You're Invited!</h1>
+                <p class="invitation-subtitle">
+                    {% if event_data.event_type == 'wedding' %}
+                        Join us as we celebrate the union of {{ event_data.get('bride_name', '') }} & {{ event_data.get('groom_name', '') }}
+                    {% elif event_data.event_type == 'birthday' %}
+                        Help us celebrate {{ event_data.get('celebrant_name', '') }}'s {{ event_data.get('age_turning', '') }}{{ 'th' if event_data.get('age_turning', '').endswith(('1', '2', '3')) and not event_data.get('age_turning', '').endswith(('11', '12', '13')) else 'th' }} Birthday
+                    {% elif event_data.event_type == 'anniversary' %}
+                        Celebrating {{ event_data.get('anniversary_number', '') }} wonderful years together
+                    {% elif event_data.event_type == 'babyshower' %}
+                        Celebrating the upcoming arrival for {{ event_data.get('mom_name', '') }}
+                    {% elif event_data.event_type == 'graduation' %}
+                        Celebrating {{ event_data.get('graduate_name', '') }}'s Graduation
+                    {% elif event_data.event_type == 'retirement' %}
+                        Honoring {{ event_data.get('retiree_name', '') }}'s {{ event_data.get('years_of_service', '') }} years of service
+                    {% endif %}
+                </p>
+            </div>
+
+            <div class="invitation-content">
+                <div class="event-details">
+                    <div class="detail-group">
+                        <div class="detail-icon">
+                            <i class="fas fa-calendar"></i>
+                        </div>
+                        <div class="detail-info">
+                            <h3>Date & Time</h3>
+                            <p>{{ event_data.get('event_date', event_data.get('celebration_date', event_data.get('party_date', event_data.get('wedding_date', event_data.get('shower_date', 'Date TBD'))))) }}</p>
+                        </div>
+                    </div>
+
+                    <div class="detail-group">
+                        <div class="detail-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="detail-info">
+                            <h3>Venue</h3>
+                            <p>{{ event_data.get('venue', 'Venue TBD') }}</p>
+                        </div>
+                    </div>
+
+                    {% if event_data.get('dress_code') %}
+                    <div class="detail-group">
+                        <div class="detail-icon">
+                            <i class="fas fa-tshirt"></i>
+                        </div>
+                        <div class="detail-info">
+                            <h3>Dress Code</h3>
+                            <p>{{ event_data.dress_code }}</p>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if event_data.get('contact_number') %}
+                    <div class="detail-group">
+                        <div class="detail-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="detail-info">
+                            <h3>Contact</h3>
+                            <p>{{ event_data.contact_number }}</p>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+
+                {% if event_data.get('event_photo') %}
+                <div class="event-photo">
+                    <img src="{{ event_data.event_photo }}" alt="Event Photo" loading="lazy">
+                </div>
+                {% endif %}
+
+                {% if event_data.get('special_message') or event_data.get('birthday_message') or event_data.get('love_story') %}
+                <div class="special-message">
+                    <h3>Special Message</h3>
+                    <p>{{ event_data.get('special_message', event_data.get('birthday_message', event_data.get('love_story', ''))) }}</p>
+                </div>
+                {% endif %}
+
+                {% if event_data.get('rsvp_date') %}
+                <div class="rsvp-section">
+                    <h3><i class="fas fa-reply"></i> RSVP</h3>
+                    <p>Please respond by {{ event_data.rsvp_date }}</p>
+                    <div class="rsvp-buttons">
+                        <button class="btn btn-success" onclick="rsvp('yes')">
+                            <i class="fas fa-check"></i> I'll be there!
+                        </button>
+                        <button class="btn btn-decline" onclick="rsvp('no')">
+                            <i class="fas fa-times"></i> Can't make it
+                        </button>
+                    </div>
+                </div>
+                {% endif %}
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="addToCalendar()">
+                        <i class="fas fa-calendar-plus"></i> Add to Calendar
+                    </button>
+                    <button class="btn btn-secondary" onclick="shareInvitation()">
+                        <i class="fas fa-share-alt"></i> Share
+                    </button>
+                    {% if event_data.get('registry_link') or event_data.get('gift_registry') %}
+                    <a href="{{ event_data.get('registry_link', event_data.get('gift_registry', '#')) }}" class="btn btn-secondary" target="_blank">
+                        <i class="fas fa-gift"></i> Gift Registry
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="invitation-footer">
+                <p class="powered-by">
+                    Created with <i class="fas fa-heart" style="color: var(--error-color);"></i> using 
+                    <a href="/" target="_blank">EventCraftPro</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function rsvp(response) {
+            // Implement RSVP functionality
+            const message = response === 'yes' ? 
+                "Thank you for confirming your attendance! We're excited to see you there!" :
+                "Thank you for letting us know. We'll miss you!";
+            
+            alert(message);
+            
+            // Here you would typically send the RSVP to your backend
+            fetch('/api/rsvp', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    invitation_id: '{{ invitation_id }}',
+                    response: response,
+                    timestamp: new Date().toISOString()
+                })
+            });
+        }
+
+        function addToCalendar() {
+            const eventData = {
+                title: "{{ event_data.get('celebrant_name', event_data.get('couple_names', 'Event')) }} - {{ event_data.event_type | title }}",
+                start: "{{ event_data.get('event_date', event_data.get('celebration_date', '')) }}",
+                location: "{{ event_data.get('venue', '') }}",
+                description: "{{ event_data.get('special_message', '') }}"
+            };
+            
+            // Create calendar URL (Google Calendar format)
+            const startDate = new Date(eventData.start).toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+            const endDate = new Date(new Date(eventData.start).getTime() + 3 * 60 * 60 * 1000).toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+            
+            const calendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(eventData.title)}&dates=${startDate}/${endDate}&location=${encodeURIComponent(eventData.location)}&details=${encodeURIComponent(eventData.description)}`;
+            
+            window.open(calendarUrl, '_blank');
+        }
+
+        function shareInvitation() {
+            if (navigator.share) {
+                navigator.share({
+                    title: "{{ event_data.get('celebrant_name', event_data.get('couple_names', 'You')) }}'s {{ event_data.event_type | title }} Invitation",
+                    text: "You're invited to a special {{ event_data.event_type }}!",
+                    url: window.location.href
+                });
+            } else {
+                // Fallback: copy URL to clipboard
+                navigator.clipboard.writeText(window.location.href).then(() => {
+                    alert('Invitation link copied to clipboard!');
+                });
+            }
+        }
+
+        // Add some interactive animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate detail groups on scroll
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = 'slideUp 0.6s ease forwards';
+                    }
+                });
+            });
+
+            document.querySelectorAll('.detail-group').forEach(group => {
+                observer.observe(group);
+            });
+
+            // Add sparkle effect on hover
+            document.querySelectorAll('.btn').forEach(btn => {
+                btn.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-2px) scale(1.05)';
+                });
+                
+                btn.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        });
+
+        // Add some floating animation to hearts
+        function createFloatingHeart() {
+            const heart = document.createElement('i');
+            heart.className = 'fas fa-heart heart';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 6 + 's';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.color = `hsl(${Math.random() * 60 + 300}, 70%, 60%)`;
+            
+            document.querySelector('.floating-hearts').appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        // Create new floating hearts periodically
+        setInterval(createFloatingHeart, 2000);
+    </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ event_data.get('eventType', 'Event').title() }} Invitation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .invitation-container {
+            max-width: 600px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            animation: slideIn 0.8s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .invitation-header {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            padding: 2rem;
+            text-align: center;
+            color: #2C3E50;
+        }
+
+        .invitation-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .invitation-header .event-type {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .invitation-content {
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .event-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #2C3E50;
+        }
+
+        .event-details {
+            margin: 2rem 0;
+        }
+
+        .detail-item {
+            margin: 1rem 0;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .detail-item i {
+            color: #667eea;
+            font-size: 1.2rem;
+        }
+
+        .detail-item span {
+            font-size: 1.1rem;
+            color: #2C3E50;
+        }
+
+        .special-message {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 15px;
+            font-style: italic;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .powered-by {
+            text-align: center;
+            padding: 1rem;
+            background: #f8f9fa;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .powered-by a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .invitation-header h1 {
+                font-size: 2rem;
+            }
+
+            .event-title {
+                font-size: 1.5rem;
+            }
+
+            .invitation-content {
+                padding: 2rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="invitation-container">
+        <div class="invitation-header">
+            <h1><i class="fas fa-heart"></i></h1>
+            <div class="event-type">{{ event_data.get('eventType', 'Event').title() }} Invitation</div>
+        </div>
+
+        <div class="invitation-content">
+            <h2 class="event-title">
+                {{ event_data.get('coupleName') or event_data.get('celebrantName') or event_data.get('graduateName') or 'You\'re Invited!' }}
+            </h2>
+
+            <div class="event-details">
+                <div class="detail-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>{{ event_data.get('eventDate') or event_data.get('celebrationDate') or event_data.get('partyDate') or 'Event Date' }}</span>
+                </div>
+
+                <div class="detail-item">
+                    <i class="fas fa-clock"></i>
+                    <span>{{ event_data.get('eventTime') or event_data.get('partyTime') or 'Event Time' }}</span>
+                </div>
+
+                <div class="detail-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>{{ event_data.get('venue', 'Event Venue') }}</span>
+                </div>
+
+                {% if event_data.get('contactInfo') %}
+                <div class="detail-item">
+                    <i class="fas fa-phone"></i>
+                    <span>{{ event_data.get('contactInfo') }}</span>
+                </div>
+                {% endif %}
+            </div>
+
+            {% if event_data.get('specialMessage') %}
+            <div class="special-message">
+                "{{ event_data.get('specialMessage') }}"
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="powered-by">
+            <p>Created with <a href="/" target="_blank">EventCraftPro</a></p>
+        </div>
+    </div>
+</body>
+</html>

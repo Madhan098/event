@@ -1,0 +1,110 @@
+<!-- templates/forms/event_types/retirement.html -->
+<div class="event-specific-form retirement-form">
+    <div class="form-header">
+        <h3><i class="fas fa-chair"></i> Retirement Celebration</h3>
+        <p>Honor years of dedication and service</p>
+    </div>
+    
+    <div class="form-grid">
+        <div class="form-group">
+            <label for="retiree_name">Retiree's Name *</label>
+            <input type="text" id="retiree_name" name="retiree_name" required placeholder="Name of the retiring person">
+        </div>
+        
+        <div class="form-group">
+            <label for="company_name">Company/Organization *</label>
+            <input type="text" id="company_name" name="company_name" required placeholder="Where they worked">
+        </div>
+        
+        <div class="form-group">
+            <label for="position_title">Position/Title</label>
+            <input type="text" id="position_title" name="position_title" placeholder="Job title or department">
+        </div>
+        
+        <div class="form-group">
+            <label for="years_of_service">Years of Service *</label>
+            <input type="number" id="years_of_service" name="years_of_service" required placeholder="Total years" min="1">
+        </div>
+        
+        <div class="form-group">
+            <label for="retirement_date">Official Retirement Date</label>
+            <input type="date" id="retirement_date" name="retirement_date">
+        </div>
+        
+        <div class="form-group">
+            <label for="celebration_date">Celebration Date & Time *</label>
+            <input type="datetime-local" id="celebration_date" name="celebration_date" required>
+        </div>
+        
+        <div class="form-group full-width">
+            <label for="venue">Celebration Venue *</label>
+            <input type="text" id="venue" name="venue" required placeholder="Where the celebration will be held">
+        </div>
+        
+        <div class="form-group">
+            <label for="celebration_style">Celebration Style</label>
+            <select id="celebration_style" name="celebration_style">
+                <option value="">Select style</option>
+                <option value="formal">Formal Dinner</option>
+                <option value="casual">Casual Reception</option>
+                <option value="lunch">Lunch Gathering</option>
+                <option value="cocktail">Cocktail Party</option>
+                <option value="office">Office Celebration</option>
+                <option value="family">Family & Friends</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="hosted_by">Hosted By</label>
+            <input type="text" id="hosted_by" name="hosted_by" placeholder="Who is organizing the event">
+        </div>
+        
+        <div class="form-group">
+            <label for="dress_code">Dress Code</label>
+            <input type="text" id="dress_code" name="dress_code" placeholder="e.g., Business Casual, Formal">
+        </div>
+        
+        <div class="form-group">
+            <label for="rsvp_date">RSVP By</label>
+            <input type="date" id="rsvp_date" name="rsvp_date">
+        </div>
+        
+        <div class="form-group">
+            <label for="contact_number">Contact Number</label>
+            <input type="tel" id="contact_number" name="contact_number" placeholder="Contact for RSVP">
+        </div>
+        
+        <div class="form-group">
+            <label for="gift_preference">Gift Preference</label>
+            <select id="gift_preference" name="gift_preference">
+                <option value="">Select preference</option>
+                <option value="group_gift">Group Gift</option>
+                <option value="memory_book">Memory Book/Scrapbook</option>
+                <option value="donations">Donations to Charity</option>
+                <option value="no_gifts">No Gifts Please</option>
+                <option value="cards_only">Cards & Memories Only</option>
+            </select>
+        </div>
+        
+        <div class="form-group full-width">
+            <label for="career_highlights">Career Highlights</label>
+            <textarea id="career_highlights" name="career_highlights" rows="3" placeholder="Notable achievements, projects, or contributions during their career"></textarea>
+        </div>
+        
+        <div class="form-group full-width">
+            <label for="retirement_plans">Retirement Plans</label>
+            <textarea id="retirement_plans" name="retirement_plans" rows="2" placeholder="What they plan to do in retirement"></textarea>
+        </div>
+        
+        <div class="form-group full-width">
+            <label for="special_message">Special Message</label>
+            <textarea id="special_message" name="special_message" rows="3" placeholder="Thank you message or celebration details"></textarea>
+        </div>
+        
+        <div class="form-group full-width">
+            <label for="event_photo">Professional Photo</label>
+            <input type="file" id="event_photo" name="event_photo" accept="image/*">
+            <small>Upload a professional photo or company image</small>
+        </div>
+    </div>
+</div>

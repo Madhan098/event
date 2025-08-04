@@ -1,0 +1,126 @@
+<!-- templates/forms/event_types/graduation.html -->
+<div class="event-specific-form graduation-form">
+    <div class="form-header">
+        <h3><i class="fas fa-graduation-cap"></i> Graduation Celebration</h3>
+        <p>Celebrate this academic achievement</p>
+    </div>
+    
+    <div class="form-grid">
+        <div class="form-group">
+            <label for="graduate_name">Graduate's Name *</label>
+            <input type="text" id="graduate_name" name="graduate_name" required placeholder="Name of the graduate">
+        </div>
+        
+        <div class="form-group">
+            <label for="school_name">School/University Name *</label>
+            <input type="text" id="school_name" name="school_name" required placeholder="Educational institution">
+        </div>
+        
+        <div class="form-group">
+            <label for="degree_type">Degree/Program *</label>
+            <select id="degree_type" name="degree_type" required>
+                <option value="">Select degree type</option>
+                <option value="high_school">High School Diploma</option>
+                <option value="associate">Associate Degree</option>
+                <option value="bachelor">Bachelor's Degree</option>
+                <option value="master">Master's Degree</option>
+                <option value="doctorate">Doctorate/PhD</option>
+                <option value="certificate">Certificate Program</option>
+                <option value="trade">Trade School</option>
+                <option value="other">Other</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="major_field">Major/Field of Study</label>
+            <input type="text" id="major_field" name="major_field" placeholder="e.g., Computer Science, Medicine">
+        </div>
+        
+        <div class="form-group">
+            <label for="graduation_date">Graduation Date *</label>
+            <input type="date" id="graduation_date" name="graduation_date" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="celebration_date">Celebration Date & Time *</label>
+            <input type="datetime-local" id="celebration_date" name="celebration_date" required>
+        </div>
+        
+        <div class="form-group full-width">
+            <label for="venue">Celebration Venue *</label>
+            <input type="text" id="venue" name="venue" required placeholder="Where the celebration will be held">
+        </div>
+        
+        <div class="form-group">
+            <label for="graduation_year">Graduation Year</label>
+            <input type="number" id="graduation_year" name="graduation_year" placeholder="2024" min="2020" max="2030">
+        </div>
+        
+        <div class="form-group">
+            <label for="gpa">GPA/Grade (Optional)</label>
+            <input type="text" id="gpa" name="gpa" placeholder="e.g., 3.8, Magna Cum Laude">
+        </div>
+        
+        <div class="form-group">
+            <label for="celebration_style">Celebration Style</label>
+            <select id="celebration_style" name="celebration_style">
+                <option value="">Select style</option>
+                <option value="formal">Formal Dinner</option>
+                <option value="casual">Casual Party</option>
+                <option value="backyard">Backyard BBQ</option>
+                <option value="restaurant">Restaurant Gathering</option>
+                <option value="family">Family Only</option>
+                <option value="open_house">Open House</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="dress_code">Dress Code</label>
+            <input type="text" id="dress_code" name="dress_code" placeholder="e.g., Casual, Smart Casual, Formal">
+        </div>
+        
+        <div class="form-group">
+            <label for="rsvp_date">RSVP By</label>
+            <input type="date" id="rsvp_date" name="rsvp_date">
+        </div>
+        
+        <div class="form-group">
+            <label for="contact_number">Contact Number</label>
+            <input type="tel" id="contact_number" name="contact_number" placeholder="Contact for RSVP">
+        </div>
+        
+        <div class="form-group">
+            <label for="gift_preference">Gift Preference</label>
+            <select id="gift_preference" name="gift_preference">
+                <option value="">Select preference</option>
+                <option value="money">Monetary Gifts</option>
+                <option value="professional">Professional Items</option>
+                <option value="books">Books</option>
+                <option value="experience">Experience Gifts</option>
+                <option value="no_gifts">No Gifts Please</option>
+                <option value="surprise">Surprise Me!</option>
+            </select>
+        </div>
+        
+        <div class="form-group full-width">
+            <label for="achievements">Special Achievements</label>
+            <textarea id="achievements" name="achievements" rows="2" placeholder="Honors, awards, special recognition received"></textarea>
+        </div>
+        
+        <div class="form-group full-width">
+            <label for="future_plans">Future Plans</label>
+            <textarea id="future_plans" name="future_plans" rows="2" placeholder="Next steps: job, further education, etc."></textarea>
+        </div>
+        
+        <div class="form-group full-width">
+            <label for="special_message">Special Message</label>
+            <textarea id="special_message" name="special_message" rows="3" placeholder="Thank you message or celebration details"></textarea>
+        </div>
+        
+        <div class="form-group full-width">
+            <label for="event_photo">Graduation Photo</label>
+            <input type="file" id="event_photo" name="event_photo" accept="image/*">
+            <small>Upload a graduation photo or school logo</small>
+        </div>
+    </div>
+</div>

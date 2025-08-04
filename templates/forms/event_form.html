@@ -1,0 +1,665 @@
+{% extends "base.html" %}
+
+{% block title %}Create Your Invitation - EventCraftPro{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/form.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="form-section">
+    <div class="container">
+        <div class="form-header">
+            <div class="breadcrumb">
+                <span class="breadcrumb-item">
+                    <i class="fas fa-home"></i>
+                    <a href="{{ url_for('index') }}">Home</a>
+                </span>
+                <span class="breadcrumb-separator">
+                    <i class="fas fa-chevron-right"></i>
+                </span>
+                <span class="breadcrumb-item active">Create Invitation</span>
+            </div>
+            
+            <h1 class="form-title">
+                <i class="fas fa-magic"></i>
+                Create Your Perfect Invitation
+            </h1>
+            <p class="form-subtitle">Tell us about your special event and we'll help you create a beautiful invitation</p>
+            
+            <div class="progress-bar">
+                <div class="progress-step active" data-step="1">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Event Type</div>
+                </div>
+                <div class="progress-step" data-step="2">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Event Details</div>
+                </div>
+                <div class="progress-step" data-step="3">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Select Template</div>
+                </div>
+                <div class="progress-step" data-step="4">
+                    <div class="step-number">4</div>
+                    <div class="step-label">Share</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="form-container">
+            <!-- Step 1: Event Type Selection -->
+            <form id="eventForm" class="event-form">
+                <div class="form-step active" id="step1">
+                    <div class="step-content">
+                        <h2 class="step-title">Choose Your Event Type</h2>
+                        <p class="step-description">Select the type of event you're celebrating</p>
+                        
+                        <div class="event-types-grid">
+                            <div class="event-type-option" data-event="wedding">
+                                <div class="event-icon">
+                                    <i class="fas fa-heart"></i>
+                                </div>
+                                <h3>Wedding</h3>
+                                <p>Celebrate your special day with elegant wedding invitations</p>
+                                <div class="event-features">
+                                    <span class="feature-tag">Elegant</span>
+                                    <span class="feature-tag">Romantic</span>
+                                    <span class="feature-tag">Formal</span>
+                                </div>
+                            </div>
+                            
+                            <div class="event-type-option" data-event="birthday">
+                                <div class="event-icon">
+                                    <i class="fas fa-birthday-cake"></i>
+                                </div>
+                                <h3>Birthday</h3>
+                                <p>Make birthdays memorable with fun and colorful invitations</p>
+                                <div class="event-features">
+                                    <span class="feature-tag">Fun</span>
+                                    <span class="feature-tag">Colorful</span>
+                                    <span class="feature-tag">Joyful</span>
+                                </div>
+                            </div>
+                            
+                            <div class="event-type-option" data-event="anniversary">
+                                <div class="event-icon">
+                                    <i class="fas fa-ring"></i>
+                                </div>
+                                <h3>Anniversary</h3>
+                                <p>Celebrate love milestones with beautiful anniversary cards</p>
+                                <div class="event-features">
+                                    <span class="feature-tag">Romantic</span>
+                                    <span class="feature-tag">Memorable</span>
+                                    <span class="feature-tag">Classic</span>
+                                </div>
+                            </div>
+                            
+                            <div class="event-type-option" data-event="babyshower">
+                                <div class="event-icon">
+                                    <i class="fas fa-baby"></i>
+                                </div>
+                                <h3>Baby Shower</h3>
+                                <p>Welcome new life with sweet and adorable invitations</p>
+                                <div class="event-features">
+                                    <span class="feature-tag">Sweet</span>
+                                    <span class="feature-tag">Adorable</span>
+                                    <span class="feature-tag">Soft</span>
+                                </div>
+                            </div>
+                            
+                            <div class="event-type-option" data-event="graduation">
+                                <div class="event-icon">
+                                    <i class="fas fa-graduation-cap"></i>
+                                </div>
+                                <h3>Graduation</h3>
+                                <p>Celebrate achievements with proud graduation invitations</p>
+                                <div class="event-features">
+                                    <span class="feature-tag">Achievement</span>
+                                    <span class="feature-tag">Proud</span>
+                                    <span class="feature-tag">Success</span>
+                                </div>
+                            </div>
+                            
+                            <div class="event-type-option" data-event="retirement">
+                                <div class="event-icon">
+                                    <i class="fas fa-gift"></i>
+                                </div>
+                                <h3>Retirement</h3>
+                                <p>Honor years of service with elegant retirement celebrations</p>
+                                <div class="event-features">
+                                    <span class="feature-tag">Honor</span>
+                                    <span class="feature-tag">Elegant</span>
+                                    <span class="feature-tag">Milestone</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Step 2: Event Details -->
+                <div class="form-step" id="step2">
+                    <div class="step-content">
+                        <h2 class="step-title">Event Details</h2>
+                        <p class="step-description">Fill in the details for your <span id="selectedEventType">event</span></p>
+                        
+                        <!-- Dynamic form content will be loaded here -->
+                        <div id="eventDetailsForm">
+                            <!-- This will be populated dynamically based on event type -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Navigation Buttons -->
+                <div class="form-navigation">
+                    <button type="button" id="prevBtn" class="btn btn-secondary" style="display: none;">
+                        <i class="fas fa-arrow-left"></i>
+                        Previous
+                    </button>
+                    
+                    <button type="button" id="nextBtn" class="btn btn-primary" style="display: none;">
+                        Next
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                    
+                    <button type="submit" id="submitBtn" class="btn btn-primary" style="display: none;">
+                        <i class="fas fa-check"></i>
+                        Continue to Templates
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Event Detail Templates (Hidden) -->
+<template id="weddingDetailsTemplate">
+    <div class="form-grid">
+        <div class="form-group">
+            <label for="brideName">Bride's Name</label>
+            <div class="input-group">
+                <i class="fas fa-female"></i>
+                <input type="text" id="brideName" name="brideName" placeholder="Enter bride's name" required>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="groomName">Groom's Name</label>
+            <div class="input-group">
+                <i class="fas fa-male"></i>
+                <input type="text" id="groomName" name="groomName" placeholder="Enter groom's name" required>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="weddingDate">Wedding Date</label>
+            <div class="input-group">
+                <i class="fas fa-calendar"></i>
+                <input type="date" id="weddingDate" name="weddingDate" required>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="weddingTime">Wedding Time</label>
+            <div class="input-group">
+                <i class="fas fa-clock"></i>
+                <input type="time" id="weddingTime" name="weddingTime" required>
+            </div>
+        </div>
+        
+        <div class="form-group full-width">
+            <label for="weddingVenue">Venue</label>
+            <div class="input-group">
+                <i class="fas fa-map-marker-alt"></i>
+                <input type="text" id="weddingVenue" name="weddingVenue" placeholder="Enter wedding venue" required>
+            </div>
+        </div>
+        
+        <div class="form-group full-width">
+            <label for="weddingAddress">Full Address</label>
+            <div class="input-group">
+                <i class="fas fa-location-arrow"></i>
+                <textarea id="weddingAddress" name="weddingAddress" placeholder="Enter complete address" rows="3"></textarea>
+            </div>
+        </div>
+        
+        <div class="form-group full-width">
+            <label for="weddingMessage">Special Message (Optional)</label>
+            <div class="input-group">
+                <i class="fas fa-heart"></i>
+                <textarea id="weddingMessage" name="weddingMessage" placeholder="Add a personal message for your guests" rows="3"></textarea>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="rsvpContact">RSVP Contact</label>
+            <div class="input-group">
+                <i class="fas fa-phone"></i>
+                <input type="tel" id="rsvpContact" name="rsvpContact" placeholder="Contact number for RSVP">
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="rsvpDate">RSVP By Date</label>
+            <div class="input-group">
+                <i class="fas fa-calendar-check"></i>
+                <input type="date" id="rsvpDate" name="rsvpDate">
+            </div>
+        </div>
+    </div>
+</template>
+
+<template id="birthdayDetailsTemplate">
+    <div class="form-grid">
+        <div class="form-group">
+            <label for="celebrantName">Celebrant's Name</label>
+            <div class="input-group">
+                <i class="fas fa-user"></i>
+                <input type="text" id="celebrantName" name="celebrantName" placeholder="Enter celebrant's name" required>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="age">Age Turning</label>
+            <div class="input-group">
+                <i class="fas fa-birthday-cake"></i>
+                <input type="number" id="age" name="age" placeholder="Age" min="1" max="150">
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="birthdayDate">Party Date</label>
+            <div class="input-group">
+                <i class="fas fa-calendar"></i>
+                <input type="date" id="birthdayDate" name="birthdayDate" required>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="birthdayTime">Party Time</label>
+            <div class="input-group">
+                <i class="fas fa-clock"></i>
+                <input type="time" id="birthdayTime" name="birthdayTime" required>
+            </div>
+        </div>
+        
+        <div class="form-group full-width">
+            <label for="birthdayVenue">Venue</label>
+            <div class="input-group">
+                <i class="fas fa-map-marker-alt"></i>
+                <input type="text" id="birthdayVenue" name="birthdayVenue" placeholder="Enter party venue" required>
+            </div>
+        </div>
+        
+        <div class="form-group full-width">
+            <label for="birthdayAddress">Full Address</label>
+            <div class="input-group">
+                <i class="fas fa-location-arrow"></i>
+                <textarea id="birthdayAddress" name="birthdayAddress" placeholder="Enter complete address" rows="3"></textarea>
+            </div>
+        </div>
+        
+        <div class="form-group full-width">
+            <label for="birthdayTheme">Party Theme (Optional)</label>
+            <div class="input-group">
+                <i class="fas fa-palette"></i>
+                <input type="text" id="birthdayTheme" name="birthdayTheme" placeholder="e.g., Superhero, Princess, Retro">
+            </div>
+        </div>
+        
+        <div class="form-group full-width">
+            <label for="birthdayMessage">Special Message (Optional)</label>
+            <div class="input-group">
+                <i class="fas fa-comment"></i>
+                <textarea id="birthdayMessage" name="birthdayMessage" placeholder="Add a fun message for your guests" rows="3"></textarea>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="birthdayRsvp">RSVP Contact</label>
+            <div class="input-group">
+                <i class="fas fa-phone"></i>
+                <input type="tel" id="birthdayRsvp" name="birthdayRsvp" placeholder="Contact number for RSVP">
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="dresscode">Dress Code (Optional)</label>
+            <div class="input-group">
+                <i class="fas fa-tshirt"></i>
+                <input type="text" id="dresscode" name="dresscode" placeholder="e.g., Casual, Formal, Costume">
+            </div>
+        </div>
+    </div>
+</template>
+
+<!-- Add similar templates for other event types -->
+<template id="anniversaryDetailsTemplate">
+    <div class="form-grid">
+        <div class="form-group">
+            <label for="coupleName">Couple's Name</label>
+            <div class="input-group">
+                <i class="fas fa-heart"></i>
+                <input type="text" id="coupleName" name="coupleName" placeholder="e.g., John & Jane Smith" required>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="anniversaryYear">Anniversary Year</label>
+            <div class="input-group">
+                <i class="fas fa-ring"></i>
+                <input type="number" id="anniversaryYear" name="anniversaryYear" placeholder="e.g., 25th" min="1" max="100">
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="anniversaryDate">Celebration Date</label>
+            <div class="input-group">
+                <i class="fas fa-calendar"></i>
+                <input type="date" id="anniversaryDate" name="anniversaryDate" required>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="anniversaryTime">Celebration Time</label>
+            <div class="input-group">
+                <i class="fas fa-clock"></i>
+                <input type="time" id="anniversaryTime" name="anniversaryTime" required>
+            </div>
+        </div>
+        
+        <div class="form-group full-width">
+            <label for="anniversaryVenue">Venue</label>
+            <div class="input-group">
+                <i class="fas fa-map-marker-alt"></i>
+                <input type="text" id="anniversaryVenue" name="anniversaryVenue" placeholder="Enter celebration venue" required>
+            </div>
+        </div>
+        
+        <div class="form-group full-width">
+            <label for="anniversaryAddress">Full Address</label>
+            <div class="input-group">
+                <i class="fas fa-location-arrow"></i>
+                <textarea id="anniversaryAddress" name="anniversaryAddress" placeholder="Enter complete address" rows="3"></textarea>
+            </div>
+        </div>
+        
+        <div class="form-group full-width">
+            <label for="anniversaryMessage">Special Message (Optional)</label>
+            <div class="input-group">
+                <i class="fas fa-quote-left"></i>
+                <textarea id="anniversaryMessage" name="anniversaryMessage" placeholder="Share your love story or special message" rows="3"></textarea>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="anniversaryRsvp">RSVP Contact</label>
+            <div class="input-group">
+                <i class="fas fa-phone"></i>
+                <input type="tel" id="anniversaryRsvp" name="anniversaryRsvp" placeholder="Contact number for RSVP">
+            </div>
+        </div>
+    </div>
+</template>
+
+<template id="babyshowerDetailsTemplate">
+    <div class="form-grid">
+        <div class="form-group">
+            <label for="motherName">Mother-to-be's Name</label>
+            <div class="input-group">
+                <i class="fas fa-female"></i>
+                <input type="text" id="motherName" name="motherName" placeholder="Enter mother's name" required>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="babyGender">Baby's Gender (Optional)</label>
+            <div class="input-group">
+                <i class="fas fa-baby"></i>
+                <select id="babyGender" name="babyGender">
+                    <option value="">Select gender</option>
+                    <option value="boy">Boy</option>
+                    <option value="girl">Girl</option>
+                    <option value="surprise">It's a surprise!</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="babyshowerDate">Shower Date</label>
+            <div class="input-group">
+                <i class="fas fa-calendar"></i>
+                <input type="date" id="babyshowerDate" name="babyshowerDate" required>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="babyshowerTime">Shower Time</label>
+            <div class="input-group">
+                <i class="fas fa-clock"></i>
+                <input type="time" id="babyshowerTime" name="babyshowerTime" required>
+            </div>
+        </div>
+        
+        <div class="form-group full-width">
+            <label for="babyshowerVenue">Venue</label>
+            <div class="input-group">
+                <i class="fas fa-map-marker-alt"></i>
+                <input type="text" id="babyshowerVenue" name="babyshowerVenue" placeholder="Enter shower venue" required>
+            </div>
+        </div>
+        
+        <div class="form-group full-width">
+            <label for="babyshowerAddress">Full Address</label>
+            <div class="input-group">
+                <i class="fas fa-location-arrow"></i>
+                <textarea id="babyshowerAddress" name="babyshowerAddress" placeholder="Enter complete address" rows="3"></textarea>
+            </div>
+        </div>
+        
+        <div class="form-group full-width">
+            <label for="registryInfo">Gift Registry Info (Optional)</label>
+            <div class="input-group">
+                <i class="fas fa-gift"></i>
+                <textarea id="registryInfo" name="registryInfo" placeholder="Store names or registry links" rows="2"></textarea>
+            </div>
+        </div>
+        
+        <div class="form-group full-width">
+            <label for="babyshowerMessage">Special Message (Optional)</label>
+            <div class="input-group">
+                <i class="fas fa-heart"></i>
+                <textarea id="babyshowerMessage" name="babyshowerMessage" placeholder="Add a sweet message for your guests" rows="3"></textarea>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="babyshowerRsvp">RSVP Contact</label>
+            <div class="input-group">
+                <i class="fas fa-phone"></i>
+                <input type="tel" id="babyshowerRsvp" name="babyshowerRsvp" placeholder="Contact number for RSVP">
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="hostName">Hosted By</label>
+            <div class="input-group">
+                <i class="fas fa-user-friends"></i>
+                <input type="text" id="hostName" name="hostName" placeholder="Host's name">
+            </div>
+        </div>
+    </div>
+</template>
+
+<template id="graduationDetailsTemplate">
+    <div class="form-grid">
+        <div class="form-group">
+            <label for="graduateName">Graduate's Name</label>
+            <div class="input-group">
+                <i class="fas fa-user-graduate"></i>
+                <input type="text" id="graduateName" name="graduateName" placeholder="Enter graduate's name" required>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="degree">Degree/Achievement</label>
+            <div class="input-group">
+                <i class="fas fa-medal"></i>
+                <input type="text" id="degree" name="degree" placeholder="e.g., Bachelor of Science" required>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="school">School/Institution</label>
+            <div class="input-group">
+                <i class="fas fa-university"></i>
+                <input type="text" id="school" name="school" placeholder="Enter school name" required>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="graduationYear">Graduation Year</label>
+            <div class="input-group">
+                <i class="fas fa-calendar-alt"></i>
+                <input type="number" id="graduationYear" name="graduationYear" placeholder="2024" min="2020" max="2030">
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="celebrationDate">Celebration Date</label>
+            <div class="input-group">
+                <i class="fas fa-calendar"></i>
+                <input type="date" id="celebrationDate" name="celebrationDate" required>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="celebrationTime">Celebration Time</label>
+            <div class="input-group">
+                <i class="fas fa-clock"></i>
+                <input type="time" id="celebrationTime" name="celebrationTime" required>
+            </div>
+        </div>
+        
+        <div class="form-group full-width">
+            <label for="graduationVenue">Venue</label>
+            <div class="input-group">
+                <i class="fas fa-map-marker-alt"></i>
+                <input type="text" id="graduationVenue" name="graduationVenue" placeholder="Enter celebration venue" required>
+            </div>
+        </div>
+        
+        <div class="form-group full-width">
+            <label for="graduationAddress">Full Address</label>
+            <div class="input-group">
+                <i class="fas fa-location-arrow"></i>
+                <textarea id="graduationAddress" name="graduationAddress" placeholder="Enter complete address" rows="3"></textarea>
+            </div>
+        </div>
+        
+        <div class="form-group full-width">
+            <label for="graduationMessage">Achievement Message (Optional)</label>
+            <div class="input-group">
+                <i class="fas fa-trophy"></i>
+                <textarea id="graduationMessage" name="graduationMessage" placeholder="Share the graduate's achievements or future plans" rows="3"></textarea>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="graduationRsvp">RSVP Contact</label>
+            <div class="input-group">
+                <i class="fas fa-phone"></i>
+                <input type="tel" id="graduationRsvp" name="graduationRsvp" placeholder="Contact number for RSVP">
+            </div>
+        </div>
+    </div>
+</template>
+
+<template id="retirementDetailsTemplate">
+    <div class="form-grid">
+        <div class="form-group">
+            <label for="retireeName">Retiree's Name</label>
+            <div class="input-group">
+                <i class="fas fa-user"></i>
+                <input type="text" id="retireeName" name="retireeName" placeholder="Enter retiree's name" required>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="yearsOfService">Years of Service</label>
+            <div class="input-group">
+                <i class="fas fa-clock"></i>
+                <input type="number" id="yearsOfService" name="yearsOfService" placeholder="e.g., 35" min="1" max="70">
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="company">Company/Organization</label>
+            <div class="input-group">
+                <i class="fas fa-building"></i>
+                <input type="text" id="company" name="company" placeholder="Enter company name" required>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="position">Position/Title</label>
+            <div class="input-group">
+                <i class="fas fa-briefcase"></i>
+                <input type="text" id="position" name="position" placeholder="Enter job title">
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="retirementDate">Celebration Date</label>
+            <div class="input-group">
+                <i class="fas fa-calendar"></i>
+                <input type="date" id="retirementDate" name="retirementDate" required>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="retirementTime">Celebration Time</label>
+            <div class="input-group">
+                <i class="fas fa-clock"></i>
+                <input type="time" id="retirementTime" name="retirementTime" required>
+            </div>
+        </div>
+        
+        <div class="form-group full-width">
+            <label for="retirementVenue">Venue</label>
+            <div class="input-group">
+                <i class="fas fa-map-marker-alt"></i>
+                <input type="text" id="retirementVenue" name="retirementVenue" placeholder="Enter celebration venue" required>
+            </div>
+        </div>
+        
+        <div class="form-group full-width">
+            <label for="retirementAddress">Full Address</label>
+            <div class="input-group">
+                <i class="fas fa-location-arrow"></i>
+                <textarea id="retirementAddress" name="retirementAddress" placeholder="Enter complete address" rows="3"></textarea>
+            </div>
+        </div>
+        
+        <div class="form-group full-width">
+            <label for="retirementMessage">Tribute Message (Optional)</label>
+            <div class="input-group">
+                <i class="fas fa-award"></i>
+                <textarea id="retirementMessage" name="retirementMessage" placeholder="Share memories, achievements, or well wishes" rows="3"></textarea>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="retirementRsvp">RSVP Contact</label>
+            <div class="input-group">
+                <i class="fas fa-phone"></i>
+                <input type="tel" id="retirementRsvp" name="retirementRsvp" placeholder="Contact number for RSVP">
+            </div>
+        </div>
+    </div>
+</template>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/form.js') }}"></script>
+{% endblock %}

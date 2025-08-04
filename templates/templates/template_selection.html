@@ -1,0 +1,573 @@
+<!-- templates/templates/template_selection.html -->
+{% extends "base.html" %}
+
+{% block title %}Choose Your Template - EventCraftPro{% endblock %}
+
+{% block content %}
+<div class="template-selection-container">
+    <div class="selection-header">
+        <h1><i class="fas fa-palette"></i> Choose Your Perfect Template</h1>
+        <p>Select a stunning template for your <span class="event-type">{{ event_data.event_type }}</span> invitation</p>
+        <div class="event-preview-card">
+            <h3>{{ event_data.get('coupleName') or event_data.get('celebrantName') or event_data.get('graduateName') or 'Your Event' }}</h3>
+            <p><i class="fas fa-calendar"></i> {{ event_data.get('eventDate') or event_data.get('celebrationDate') or event_data.get('partyDate') or 'Event Date' }}</p>
+        </div>
+    </div>
+
+    <div class="template-filters">
+        <div class="filter-group">
+            <label>Style:</label>
+            <select id="styleFilter">
+                <option value="all">All Styles</option>
+                <option value="elegant">Elegant</option>
+                <option value="modern">Modern</option>
+                <option value="classic">Classic</option>
+                <option value="fun">Fun & Playful</option>
+                <option value="minimal">Minimal</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label>Color:</label>
+            <select id="colorFilter">
+                <option value="all">All Colors</option>
+                <option value="gold">Gold</option>
+                <option value="rose">Rose Gold</option>
+                <option value="blue">Blue</option>
+                <option value="green">Green</option>
+                <option value="purple">Purple</option>
+                <option value="pink">Pink</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="templates-grid" id="templatesGrid">
+        {% for template in templates %}
+        <div class="template-card" data-template-id="{{ template.id }}" data-style="{{ template.style }}" data-color="{{ template.color }}">
+            <div class="template-preview">
+                <img src="{{ template.preview_image }}" alt="{{ template.name }}" loading="lazy">
+                <div class="template-overlay">
+                    <button class="preview-btn" onclick="previewTemplate('{{ template.id }}')">
+                        <i class="fas fa-eye"></i> Preview
+                    </button>
+                    <button class="select-btn" onclick="selectTemplate('{{ template.id }}')">
+                        <i class="fas fa-check"></i> Select
+                    </button>
+                </div>
+            </div>
+            <div class="template-info">
+                <h3>{{ template.name }}</h3>
+                <p>{{ template.description }}</p>
+                <div class="template-tags">
+                    <span class="tag style-tag">{{ template.style }}</span>
+                    <span class="tag color-tag">{{ template.color }}</span>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="selection-actions">
+        <button type="button" class="btn-secondary" onclick="goBack()">
+            <i class="fas fa-arrow-left"></i> Back to Form
+        </button>
+        <button type="button" class="btn-primary" id="continueBtn" disabled onclick="continueToPreview()">
+            <i class="fas fa-arrow-right"></i> Continue to Preview
+        </button>
+    </div>
+</div>
+
+<!-- Template Preview Modal -->
+<div id="templateModal" class="modal">
+    <div class="modal-content template-modal">
+        <div class="modal-header">
+            <h2>Template Preview</h2>
+            <span class="close" onclick="closeModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+            <div class="preview-container">
+                <div id="templatePreview" class="template-preview-content">
+                    <!-- Template preview will be loaded here -->
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn-secondary" onclick="closeModal()">Close</button>
+            <button type="button" class="btn-primary" onclick="selectCurrentTemplate()">Select This Template</button>
+        </div>
+    </div>
+</div>
+
+<style>
+.template-selection-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.selection-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.selection-header h1 {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.selection-header p {
+    font-size: 1.2rem;
+    color: var(--text-light);
+    margin-bottom: 2rem;
+}
+
+.event-type {
+    color: var(--primary-color);
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.event-preview-card {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    padding: 1.5rem;
+    border-radius: 15px;
+    display: inline-block;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+}
+
+.template-filters {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.filter-group label {
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.filter-group select {
+    padding: 0.5rem 1rem;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-group select:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+.templates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.template-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.template-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+}
+
+.template-card.selected {
+    border: 3px solid var(--primary-color);
+    transform: translateY(-5px);
+}
+
+.template-preview {
+    position: relative;
+    height: 250px;
+    overflow: hidden;
+}
+
+.template-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.template-card:hover .template-preview img {
+    transform: scale(1.05);
+}
+
+.template-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.template-card:hover .template-overlay {
+    opacity: 1;
+}
+
+.preview-btn, .select-btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 25px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.preview-btn {
+    background: var(--secondary-color);
+}
+
+.preview-btn:hover {
+    background: var(--secondary-dark);
+    transform: scale(1.05);
+}
+
+.select-btn {
+    background: var(--primary-color);
+}
+
+.select-btn:hover {
+    background: var(--primary-dark);
+    transform: scale(1.05);
+}
+
+.template-info {
+    padding: 1.5rem;
+}
+
+.template-info h3 {
+    font-size: 1.3rem;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+}
+
+.template-info p {
+    color: var(--text-light);
+    margin-bottom: 1rem;
+    line-height: 1.5;
+}
+
+.template-tags {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.tag {
+    padding: 0.25rem 0.75rem;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.style-tag {
+    background: var(--primary-light);
+    color: var(--primary-color);
+}
+
+.color-tag {
+    background: var(--secondary-light);
+    color: var(--secondary-color);
+}
+
+.selection-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 0;
+}
+
+.btn-primary, .btn-secondary {
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.btn-primary:disabled {
+    background: var(--border-color);
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--text-dark);
+    border: 2px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    background: var(--border-color);
+    transform: translateY(-2px);
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.8);
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background-color: white;
+    margin: 2% auto;
+    padding: 0;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 800px;
+    max-height: 90vh;
+    overflow: hidden;
+    animation: slideIn 0.3s ease;
+}
+
+.modal-header {
+    padding: 1.5rem 2rem;
+    background: var(--primary-color);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.close {
+    font-size: 2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.close:hover {
+    opacity: 0.7;
+}
+
+.modal-body {
+    padding: 2rem;
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.preview-container {
+    text-align: center;
+}
+
+.template-preview-content {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 2rem;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-footer {
+    padding: 1.5rem 2rem;
+    background: #f8f9fa;
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideIn {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@media (max-width: 768px) {
+    .template-selection-container {
+        padding: 1rem;
+    }
+    
+    .selection-header h1 {
+        font-size: 2rem;
+    }
+    
+    .template-filters {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .templates-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .selection-actions {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .modal-content {
+        width: 95%;
+        margin: 5% auto;
+    }
+}
+</style>
+
+<script>
+let selectedTemplateId = null;
+let currentPreviewId = null;
+
+// Filter functionality
+document.getElementById('styleFilter').addEventListener('change', filterTemplates);
+document.getElementById('colorFilter').addEventListener('change', filterTemplates);
+
+function filterTemplates() {
+    const styleFilter = document.getElementById('styleFilter').value;
+    const colorFilter = document.getElementById('colorFilter').value;
+    const templateCards = document.querySelectorAll('.template-card');
+    
+    templateCards.forEach(card => {
+        const style = card.dataset.style;
+        const color = card.dataset.color;
+        
+        const styleMatch = styleFilter === 'all' || style === styleFilter;
+        const colorMatch = colorFilter === 'all' || color === colorFilter;
+        
+        if (styleMatch && colorMatch) {
+            card.style.display = 'block';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+}
+
+function selectTemplate(templateId) {
+    // Remove previous selection
+    document.querySelectorAll('.template-card').forEach(card => {
+        card.classList.remove('selected');
+    });
+
+    // Add selection to clicked template
+    const selectedCard = document.querySelector(`[data-template-id="${templateId}"]`);
+    if (selectedCard) {
+        selectedCard.classList.add('selected');
+    }
+
+    selectedTemplateId = templateId;
+    const continueBtn = document.getElementById('continueBtn');
+    if (continueBtn) {
+        continueBtn.disabled = false;
+    }
+}
+
+function previewTemplate(templateId) {
+    currentPreviewId = templateId;
+    
+    // Show modal
+    document.getElementById('templateModal').style.display = 'block';
+    
+    // Load template preview
+    loadTemplatePreview(templateId);
+}
+
+function loadTemplatePreview(templateId) {
+    const previewContainer = document.getElementById('templatePreview');
+    previewContainer.innerHTML = '<div class="loading">Loading preview...</div>';
+    
+    // Simulate loading template preview
+    setTimeout(() => {
+        previewContainer.innerHTML = `
+            <div class="template-preview-sample">
+                <h3>Template Preview</h3>
+                <p>This is how your invitation will look with Template ${templateId}</p>
+                <div class="preview-mockup">
+                    <div class="mockup-content">
+                        <h2>Your Event Details</h2>
+                        <p>Preview of your invitation content here...</p>
+                    </div>
+                </div>
+            </div>
+        `;
+    }, 500);
+}
+
+function selectCurrentTemplate() {
+    if (currentPreviewId) {
+        selectTemplate(currentPreviewId);
+        closeModal();
+    }
+}
+
+function closeModal() {
+    document.getElementById('templateModal').style.display = 'none';
+}
+
+function goBack() {
+    window.history.back();
+}
+
+function continueToPreview() {
+    if (selectedTemplateId) {
+        window.location.href = `/preview-invitation/${selectedTemplateId}`;
+    }
+}
+
+// Close modal when clicking outside
+window.onclick = function(event) {
+    const modal = document.getElementById('templateModal');
+    if (event.target === modal) {
+        closeModal();
+    }
+}
+</script>
+{% endblock %}

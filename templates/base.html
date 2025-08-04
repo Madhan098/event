@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}EventCraftPro - Event Invitation Creator{% endblock %}</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_css %}{% endblock %}
+    <!-- Meta tags for SEO -->
+    <meta name="description" content="Create stunning digital invitations for weddings, birthdays, anniversaries and more with EventCraftPro">
+    <meta name="keywords" content="invitation maker, digital invitations, event planning, wedding invitations, birthday invitations">
+    <meta name="author" content="EventCraftPro">
+    <!-- Open Graph tags -->
+    <meta property="og:title" content="EventCraftPro - Create Beautiful Invitations">
+    <meta property="og:description" content="Design and share stunning digital invitations for all your special events">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ request.url }}">
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='images/favicon.ico') }}">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="{{ url_for('index') }}">
+                    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="EventCraftPro Logo" class="logo-img">
+                    <span class="brand-name">EventCraftPro</span>
+                </a>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="{{ url_for('index') }}" class="nav-link nav-home">Home</a></li>
+                    <li class="nav-item"><a href="#features" class="nav-link nav-features">Features</a></li>
+                    <li class="nav-item"><a href="#templates" class="nav-link nav-templates">Templates</a></li>
+                    {% if session.user_id %}
+                    <li class="nav-item"><a href="{{ url_for('create_invitation') }}" class="nav-link nav-create">Create</a></li>
+                    <li class="nav-item"><a href="{{ url_for('logout') }}" class="nav-link nav-logout">Logout</a></li>
+                    {% else %}
+                    <li class="nav-item"><a href="{{ url_for('auth') }}" class="nav-link nav-login">Login</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="EventCraftPro Logo" class="logo-img">
+                        <span class="brand-name">EventCraftPro</span>
+                    </div>
+                    <p>Create beautiful, personalized invitations for all your special moments.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="{{ url_for('index') }}">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#templates">Templates</a></li>
+                        <li><a href="{{ url_for('create_invitation') }}">Create Invitation</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Event Types</h3>
+                    <ul>
+                        <li><a href="#">Wedding Invitations</a></li>
+                        <li><a href="#">Birthday Parties</a></li>
+                        <li><a href="#">Anniversary Celebrations</a></li>
+                        <li><a href="#">Baby Showers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2024 EventCraftPro. All rights reserved.</p>
+                    <p>Made with <i class="fas fa-heart" style="color: #e74c3c;"></i> for your special moments</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Loading Spinner -->
+    <div class="loading-spinner" id="loadingSpinner">
+        <div class="spinner"></div>
+        <p>Creating magic...</p>
+    </div>
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

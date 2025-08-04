@@ -1,0 +1,82 @@
+<!-- templates/forms/event_types/wedding.html -->
+<div class="event-specific-form wedding-form">
+    <div class="form-header">
+        <h3><i class="fas fa-heart"></i> Wedding Details</h3>
+        <p>Create your dream wedding invitation</p>
+    </div>
+    
+    <div class="form-grid">
+        <div class="form-group">
+            <label for="bride_name">Bride's Name *</label>
+            <input type="text" id="bride_name" name="bride_name" required placeholder="Enter bride's full name">
+        </div>
+        
+        <div class="form-group">
+            <label for="groom_name">Groom's Name *</label>
+            <input type="text" id="groom_name" name="groom_name" required placeholder="Enter groom's full name">
+        </div>
+        
+        <div class="form-group">
+            <label for="wedding_date">Wedding Date *</label>
+            <input type="datetime-local" id="wedding_date" name="wedding_date" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="venue">Venue *</label>
+            <input type="text" id="venue" name="venue" required placeholder="Wedding venue address">
+        </div>
+        
+        <div class="form-group">
+            <label for="reception_venue">Reception Venue</label>
+            <input type="text" id="reception_venue" name="reception_venue" placeholder="Reception venue (if different)">
+        </div>
+        
+        <div class="form-group">
+            <label for="reception_time">Reception Time</label>
+            <input type="time" id="reception_time" name="reception_time">
+        </div>
+        
+        <div class="form-group full-width">
+            <label for="parents_names">Parents' Names</label>
+            <textarea id="parents_names" name="parents_names" rows="3" placeholder="Mr. & Mrs. [Bride's Parents]&#10;Mr. & Mrs. [Groom's Parents]"></textarea>
+        </div>
+        
+        <div class="form-group">
+            <label for="dress_code">Dress Code</label>
+            <select id="dress_code" name="dress_code">
+                <option value="">Select dress code</option>
+                <option value="formal">Formal</option>
+                <option value="semi-formal">Semi-Formal</option>
+                <option value="cocktail">Cocktail</option>
+                <option value="traditional">Traditional</option>
+                <option value="beach">Beach/Casual</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="rsvp_date">RSVP By</label>
+            <input type="date" id="rsvp_date" name="rsvp_date">
+        </div>
+        
+        <div class="form-group">
+            <label for="contact_number">Contact Number</label>
+            <input type="tel" id="contact_number" name="contact_number" placeholder="Contact for RSVP">
+        </div>
+        
+        <div class="form-group">
+            <label for="gift_registry">Gift Registry</label>
+            <input type="url" id="gift_registry" name="gift_registry" placeholder="Registry website URL">
+        </div>
+        
+        <div class="form-group full-width">
+            <label for="special_message">Special Message</label>
+            <textarea id="special_message" name="special_message" rows="3" placeholder="Add a personal message for your guests"></textarea>
+        </div>
+        
+        <div class="form-group full-width">
+            <label for="event_photo">Wedding Photo</label>
+            <input type="file" id="event_photo" name="event_photo" accept="image/*">
+            <small>Upload an engagement photo or wedding venue image</small>
+        </div>
+    </div>
+</div>

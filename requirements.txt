@@ -1,0 +1,82 @@
+# EventCraftPro Requirements
+# Core Flask dependencies
+Flask==2.3.3
+Flask-SQLAlchemy==3.0.5
+Flask-WTF==1.1.1
+WTForms==3.0.1
+
+# Database
+SQLAlchemy==2.0.21
+
+# Authentication & Security
+Werkzeug==2.3.7
+bcrypt==4.0.1
+PyJWT==2.8.0
+cryptography==41.0.4
+
+# Email & SMS
+Flask-Mail==0.9.1
+twilio==8.9.1
+
+# Image Processing
+Pillow==10.0.1
+python-magic==0.4.27
+
+# QR Code Generation
+qrcode[pil]==7.4.2
+
+# File Upload & Processing
+python-magic-bin==0.4.14  # For Windows compatibility
+
+# Date & Time
+python-dateutil==2.8.2
+
+# Environment Variables
+python-dotenv==1.0.0
+
+# HTTP Requests
+requests==2.31.0
+
+# JSON Web Tokens
+PyJWT==2.8.0
+
+# Password Hashing
+passlib==1.7.4
+
+# Session Management
+Flask-Session==0.5.0
+
+# CORS Support
+Flask-CORS==4.0.0
+
+# Form Validation
+email-validator==2.0.0
+
+# UUID Generation
+uuid==1.30
+
+# Timezone Support
+pytz==2023.3
+
+# HTML to Image (for invitation previews)
+html2image==2.0.4.3
+
+# PDF Generation (optional)
+reportlab==4.0.4
+weasyprint==60.1
+
+# Development Dependencies (optional)
+Flask-DebugToolbar==0.13.1
+pytest==7.4.2
+pytest-flask==1.2.0
+flask
+flask-sqlalchemy
+python-dotenv
+werkzeug
+flask
+flask-sqlalchemy
+python-dotenv
+werkzeug
+flask
+flask
+flask-sqlalchemy
